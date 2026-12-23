@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirim FILE - Kirim File & Link Tanpa Server</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 5h14v11H5zM2 19h20"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v6h-6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+</svg>
+
+<main>
+  <header>
+    <h1><span class="logo"><svg><use href="#i-send"/></svg></span>Kirim FILE</h1>
+    <button id="theme" class="icon" aria-label="Ganti tema terang/gelap"><svg><use href="#i-theme"/></svg></button>
+  </header>
+
+  <section class="me">
+    <label for="name">Nama perangkat ini</label>
+    <input id="name" maxlength="30" autocomplete="off">
+    <div class="pinline"><span>PIN Anda</span><output id="pin">----</output></div>
+    <div class="row">
+      <button id="showQr"><svg><use href="#i-qr"/></svg>Tampilkan QR</button>
+      <button id="scanQr"><svg><use href="#i-scan"/></svg>Scan QR</button>
+    </div>
+    <form id="pinForm" class="row">
+      <input id="pinInput" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="PIN tujuan" aria-label="PIN tujuan" required>
+      <button>Hubungkan</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Perangkat tersambung</h2>
+    <p id="server" role="status">Menghubungkan ke jaringan PeerJS…</p>
+    <ul id="peers"></ul>
+    <p id="empty">Belum ada perangkat tersambung. Scan QR atau masukkan PIN tujuan di atas.</p>
+  </section>
+
+  <section id="composer" hidden>
+    <h2>Kirim ke <span id="target"></span></h2>
+    <label class="drop"><svg><use href="#i-file"/></svg>Pilih file, seret, atau tempel (Ctrl+V)
+      <input id="files" type="file" multiple>
+    </label>
+    <ul id="staged"></ul>
+    <label id="zipRow" class="check" hidden><input id="zip" type="checkbox">Gabung jadi ZIP</label>
+    <div class="row">
+      <button id="sendFiles" class="primary" disabled>Kirim file</button>
+      <button id="clear" disabled>Kosongkan</button>
+    </div>
+    <textarea id="text" rows="3" placeholder="Teks atau tautan" aria-label="Teks atau tautan"></textarea>
+    <button id="sendText">Kirim teks</button>
+  </section>
+
+  <section>
+    <h2>Riwayat sesi</h2>
+    <label class="check"><input id="auto" type="checkbox">Terima otomatis</label>
+    <label class="check"><input id="sound" type="checkbox">Suara notifikasi</label>
+    <ul id="history"></ul>
+  </section>
+</main>
+
+<dialog id="modal">
+  <h2 id="modalTitle"></h2>
+  <div id="qr"></div>
+  <div id="reader"></div>
+  <p id="modalNote"></p>
+  <button id="close">Tutup</button>
+</dialog>
+<p id="toast" role="alert" hidden></p>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
